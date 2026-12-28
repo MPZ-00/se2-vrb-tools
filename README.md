@@ -23,6 +23,8 @@ Remove the debug menu mark:
 ```
 It backs up the touched files to `%LocalAppData%\se2-vrb-tools\backups` before writing. Don't open the debug menu (Ctrl+F12) in that save again, or the mark comes back.
 
+If the game is running, it warns and changes nothing. Pass `--force` to patch anyway, but only from the main menu. If you opened the debug menu or loaded a marked save since starting the game, restart it before you load the cleaned save, or the next save gets marked again.
+
 Inspect archives:
 ```
 .venv\Scripts\python tools\inspect_vrb.py "<save>\sessioncomponents.vrb" --names

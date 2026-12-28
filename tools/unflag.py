@@ -1,6 +1,6 @@
 """Clear the "Used Debug Menu" mark from a Space Engineers 2 save.
 
-usage: python unflag.py "<save folder>" [--dry-run]
+usage: python unflag.py "<save folder>" [--dry-run] [--force]
 
 Patches the flag in sessioncomponents.vrb (what the game actually reads) and in
 .container-info (the cached copy shown in the save list). Backs up both first.
@@ -22,6 +22,11 @@ from vrb import Archive, expand_path  # noqa: E402
 # SaveName (string), WorldType (string), PersistentID (Guid), UsedDebugMenu (bool)
 WORLD_INFO_MARKER = b"\x00\x3f\x02\x00\x00\x10\x02\x00\x00\x00"
 BACKUP_ROOT = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "se2-vrb-tools" / "backups"
+
+RUNNING_WARNING = """WARNING: Space Engineers 2 is running.
+  - Only patch from the main menu. With this save loaded, the next save or autosave overwrites the patch.
+  - If the debug menu was opened or a marked save was loaded since the game started, every save it writes
+    gets marked again. Only a full restart of the game clears that."""
 
 
 def find_flag(body: bytes):
@@ -49,6 +54,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("save", type=expand_path)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", action="store_true", help="patch even if the game is running (only safe from the main menu)")
     args = ap.parse_args()
 
     vrb_path = args.save / "sessioncomponents.vrb"
@@ -71,9 +77,10 @@ def main():
     if args.dry_run:
         print("dry run")
         return
-    # the running game re-stamps the flag on its next save and caches the save list
     if game_running():
-        sys.exit("Space Engineers 2 is running. Quit it completely, then run this again.")
+        print(RUNNING_WARNING, file=sys.stderr)
+        if not args.force:
+            sys.exit("Nothing changed. Quit the game, or pass --force if you are in the main menu.")
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     backup = BACKUP_ROOT / f"{args.save.name}-{stamp}"

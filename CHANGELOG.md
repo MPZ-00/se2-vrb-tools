@@ -1,6 +1,10 @@
 # Changelog
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- `unflag.py --force`: patches while the game is running, for use from the main menu. Without it, the tool prints a warning and changes nothing.
+
 ## [0.1.0] - 2026-11-20
 First release.
 
