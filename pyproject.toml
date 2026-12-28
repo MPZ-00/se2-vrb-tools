@@ -1,6 +1,6 @@
 [project]
 name = "se2-vrb-tools"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline tools for Space Engineers 2 save files"
 readme = "README.md"
 license-files = ["LICENSE"]
