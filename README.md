@@ -7,7 +7,9 @@ Right now it can:
 - list the type and field names stored in a save
 
 ## Setup
-Python 3.11+.
+Install [uv](https://docs.astral.sh/uv/). `uv run` sets up Python and the dependencies on first use.
+
+Without uv, use Python 3.11+ and replace `uv run` with `.venv\Scripts\python` in the commands below:
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
@@ -18,8 +20,8 @@ Close Space Engineers 2 first. Saves live in `%AppData%\SpaceEngineers2\AppData\
 
 Remove the debug menu mark:
 ```
-.venv\Scripts\python tools\unflag.py "%AppData%\SpaceEngineers2\AppData\SaveGames\<save>" --dry-run
-.venv\Scripts\python tools\unflag.py "%AppData%\SpaceEngineers2\AppData\SaveGames\<save>"
+uv run tools\unflag.py "%AppData%\SpaceEngineers2\AppData\SaveGames\<save>" --dry-run
+uv run tools\unflag.py "%AppData%\SpaceEngineers2\AppData\SaveGames\<save>"
 ```
 It backs up the touched files to `%LocalAppData%\se2-vrb-tools\backups` before writing. Don't open the debug menu (Ctrl+F12) in that save again, or the mark comes back.
 
@@ -27,7 +29,7 @@ If the game is running, it warns and changes nothing. Pass `--force` to patch an
 
 Inspect archives:
 ```
-.venv\Scripts\python tools\inspect_vrb.py "<save>\sessioncomponents.vrb" --names
+uv run tools\inspect_vrb.py "<save>\sessioncomponents.vrb" --names
 ```
 
 ## How it works
